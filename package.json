@@ -1,0 +1,27 @@
+{
+  "name": "mcp-playwright-test",
+  "version": "0.1.0",
+  "description": "Servidor MCP de teste em JavaScript com Playwright para automação básica de navegador",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "mcp-playwright-test": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node test/smoke.js",
+    "install-browsers": "npx playwright install chromium"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "playwright",
+    "automation"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "playwright": "^1.66.0",
+    "zod": "^4.6.7"
+  }
+}
