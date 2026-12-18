@@ -1,9 +1,9 @@
 import { chromium } from "playwright";
 
+// Keeps one browser page open between MCP tool calls.
 class BrowserSession {
   constructor() {
     this.browser = null;
-    this.context = null;
     this.page = null;
   }
 
@@ -11,49 +11,31 @@ class BrowserSession {
     if (this.page && !this.page.isClosed()) {
       return this.page;
     }
-
-    const headless = process.env.HEADLESS !== "false";
-
     if (!this.browser || !this.browser.isConnected()) {
-      this.browser = await chromium.launch({ headless });
-    }
-
-    if (!this.context) {
-      this.context = await this.browser.newContext({
-        viewport: { width: 1280, height: 720 },
+      this.browser = await chromium.launch({
+        headless: process.env.HEADLESS !== "false",
+        // Optional: use an installed browser, e.g. BROWSER_CHANNEL=chrome
+        channel: process.env.BROWSER_CHANNEL || undefined,
       });
     }
-
-    this.page = await this.context.newPage();
+    this.page = await this.browser.newPage({ viewport: { width: 1280, height: 720 } });
     return this.page;
   }
 
   getActivePage() {
     if (!this.page || this.page.isClosed()) {
-      throw new Error(
-        "Nenhuma página aberta no momento. Use `browser_navigate` primeiro."
-      );
+      throw new Error("No page is open. Call browser_navigate first.");
     }
     return this.page;
   }
 
   async close() {
-    const hadSession = Boolean(this.browser || this.context || this.page);
-
-    if (this.page && !this.page.isClosed()) {
-      await this.page.close().catch(() => {});
-    }
-    if (this.context) {
-      await this.context.close().catch(() => {});
-    }
+    const hadSession = Boolean(this.browser);
     if (this.browser) {
       await this.browser.close().catch(() => {});
     }
-
-    this.page = null;
-    this.context = null;
     this.browser = null;
-
+    this.page = null;
     return hadSession;
   }
 }

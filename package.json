@@ -1,7 +1,7 @@
 {
   "name": "mcp-playwright-test",
-  "version": "0.1.0",
-  "description": "Servidor MCP de teste em JavaScript com Playwright para automação básica de navegador",
+  "version": "1.0.0",
+  "description": "Playwright MCP server for LLM-driven browser testing, with API and E2E tests",
   "type": "module",
   "main": "src/index.js",
   "bin": {
@@ -9,19 +9,28 @@
   },
   "scripts": {
     "start": "node src/index.js",
-    "test": "node test/smoke.js",
-    "install-browsers": "npx playwright install chromium"
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:e2e": "playwright test --project=e2e",
+    "report": "playwright show-report",
+    "install-browsers": "playwright install chromium"
   },
   "keywords": [
     "mcp",
     "model-context-protocol",
     "playwright",
-    "automation"
+    "llm",
+    "qa",
+    "test-automation"
   ],
   "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "playwright": "^1.66.0",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@playwright/test": "^1.66.1"
   }
 }

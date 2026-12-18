@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>QA Demo App</title>
+    <style>
+      body { font-family: sans-serif; max-width: 420px; margin: 40px auto; }
+      .hidden { display: none; }
+      .error { color: #b00020; }
+      input, button { display: block; margin: 8px 0; padding: 6px; width: 100%; }
+    </style>
+  </head>
+  <body>
+    <!-- Small app used as the system under test: login + task list. -->
+    <section id="login">
+      <h1>Login</h1>
+      <input id="username" placeholder="Username" />
+      <input id="password" type="password" placeholder="Password" />
+      <button id="login-button">Sign in</button>
+      <p id="login-error" class="error"></p>
+    </section>
+
+    <section id="tasks" class="hidden">
+      <h1 id="welcome"></h1>
+      <input id="new-task" placeholder="New task" />
+      <button id="add-task">Add task</button>
+      <ul id="task-list"></ul>
+      <p id="task-count">0 tasks</p>
+    </section>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      $('login-button').addEventListener('click', () => {
+        if ($('username').value === 'qa' && $('password').value === 'secret') {
+          $('login').classList.add('hidden');
+          $('tasks').classList.remove('hidden');
+          $('welcome').textContent = 'Welcome, qa!';
+        } else {
+          $('login-error').textContent = 'Invalid username or password';
+        }
+      });
+
+      $('add-task').addEventListener('click', () => {
+        const text = $('new-task').value.trim();
+        if (!text) return;
+        const item = document.createElement('li');
+        item.textContent = text;
+        $('task-list').appendChild(item);
+        $('new-task').value = '';
+        const count = $('task-list').children.length;
+        $('task-count').textContent = `${count} task${count === 1 ? '' : 's'}`;
+      });
+    </script>
+  </body>
+</html>
