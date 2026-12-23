@@ -8,5 +8,6 @@ export default defineConfig({
   projects: [
     { name: "api", testDir: "./tests/api" },
     { name: "e2e", testDir: "./tests/e2e" },
+    { name: "evals", testDir: "./tests/evals" },
   ],
 });

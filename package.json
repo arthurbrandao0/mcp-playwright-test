@@ -12,6 +12,8 @@
     "test": "playwright test",
     "test:api": "playwright test --project=api",
     "test:e2e": "playwright test --project=e2e",
+    "test:evals": "playwright test --project=evals",
+    "eval": "node evals/run.js",
     "report": "playwright show-report",
     "install-browsers": "playwright install chromium"
   },
@@ -20,6 +22,7 @@
     "model-context-protocol",
     "playwright",
     "llm",
+    "llm-evals",
     "qa",
     "test-automation"
   ],
